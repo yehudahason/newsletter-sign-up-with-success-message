@@ -117,5 +117,4 @@ The tests cover email validation, error recovery, focus management, confirmation
 
 ## Author
 
-- GitHub - [Yehuda Hason](https://github.com/yehudahason)
-- Frontend Mentor - [@yehudahason](https://www.frontendmentor.io/profile/yehudahason)
+Coded by [Yehuda Hason](https://github.com/yehudahason).
