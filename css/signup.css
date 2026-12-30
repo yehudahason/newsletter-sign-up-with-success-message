@@ -3,9 +3,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.2rem;
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--color-white);
 }
 
@@ -25,10 +26,11 @@
   justify-content: center;
   align-items: flex-start;
   flex: 1;
-  gap: 1.8rem;
+  gap: clamp(1.25rem, 4vw, 1.8rem);
   min-width: 0;
   width: 100%;
-  padding: 1.2rem 2rem;
+  padding: clamp(1.5rem, 7vw, 2.5rem) clamp(1rem, 6.4vw, 2rem);
+  padding-bottom: clamp(2rem, 6vw, 2.5rem);
   overflow-wrap: anywhere;
 }
 
@@ -36,7 +38,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  margin-top: -0.7rem;
   list-style: none;
 }
 
@@ -58,7 +59,7 @@
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  margin-top: -0.7rem;
+  margin-top: 0.25rem;
 }
 
 .email-field {
@@ -72,7 +73,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.25rem;
-  width: 90%;
+  width: 100%;
   color: var(--color-navy);
   font: var(--font-label);
 }
@@ -95,13 +96,13 @@
 .email-field input {
   width: 100%;
   min-width: 0;
-  min-height: 44px;
-  padding: 18px 15px;
+  min-height: 56px;
+  padding: 16px 15px;
   border: 1px solid var(--color-input-border);
   border-radius: 6px;
   color: var(--color-navy);
   background: var(--color-white);
-  font: 400 0.875rem/normal Roboto, sans-serif;
+  font: 400 1rem/normal Roboto, sans-serif;
 }
 
 .email-field input::placeholder {
@@ -114,27 +115,16 @@
   border-color: var(--color-error);
 }
 
-@media (max-width: 360px) {
-  .signup-content {
-    padding-inline: 1.25rem;
-  }
-
-  .field-heading {
-    width: 100%;
-  }
-}
-
-@media (610px <= width < 1100px) {
+@media (min-width: 600px) {
   .signup-card {
     width: min(100%, 608px);
-    min-height: auto;
-    padding: 40px;
+    min-height: 0;
+    gap: 1.2rem;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
     border-radius: 1.6rem;
   }
 
   .signup-illustration img {
-    height: 400px;
-    object-fit: cover;
     border-radius: 1rem;
   }
 
@@ -144,18 +134,34 @@
   }
 
   .signup-content h1 {
-    font: var(--font-heading);
+    font-size: clamp(2.5rem, 1.25rem + 4vw, 3.5rem);
+  }
+
+  .benefits,
+  #signup-form {
+    margin-top: -0.7rem;
   }
 }
 
-@media (min-width: 1100px) {
+/* Use a compact decorative banner in short landscape layouts. */
+@media (width < 960px) and (orientation: landscape) and (max-height: 500px) {
+  .signup-illustration img {
+    max-height: clamp(8rem, 45svh, 16rem);
+    object-fit: cover;
+  }
+
+  .signup-content {
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 960px) {
   .signup-card {
     width: min(100%, 904px);
     min-height: 641px;
     flex-direction: row-reverse;
     justify-content: space-between;
     padding: 2rem 2rem 2rem 1.7rem;
-    border-radius: 1.6rem;
   }
 
   .signup-illustration,
@@ -165,9 +171,11 @@
   }
 
   .signup-illustration img {
-    height: 577px;
+    width: 100%;
+    height: auto;
+    max-height: 577px;
+    aspect-ratio: 400 / 560;
     object-fit: cover;
-    border-radius: 1rem;
   }
 
   .signup-content {
@@ -179,8 +187,31 @@
     font: var(--font-heading);
   }
 
+  .field-heading,
   .email-field input,
   #signup-form .action-button {
     width: 90%;
+  }
+
+  .email-field input {
+    font-size: 0.875rem;
+    padding: 18px 15px;
+  }
+}
+
+/* Preserve the desktop layout on lower-height displays without clipping. */
+@media (min-width: 960px) and (max-height: 740px) {
+  .signup-card {
+    min-height: 0;
+    padding-block: 1.25rem;
+  }
+
+  .signup-content {
+    gap: 1.5rem;
+  }
+
+  .signup-illustration img {
+    max-height: clamp(20rem, 72svh, 577px);
+    object-fit: contain;
   }
 }

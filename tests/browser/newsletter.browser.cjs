@@ -120,31 +120,76 @@ test("keyboard-only validation, correction, confirmation, and dismissal", async 
   assert.equal(await input.count(), 1);
 });
 
+async function checkLayout(page) {
+  const layout = await page.evaluate(() => {
+    const main = document.querySelector("main");
+    const footer = document.querySelector("footer");
+    const card = main.getBoundingClientRect();
+    const targets = main.querySelectorAll("h1, p:not(.form-error:empty), li, label, input, button, picture");
+    const clipped = [...targets].some(element => {
+      if (!element.getClientRects().length) return false;
+      const rect = element.getBoundingClientRect();
+      return rect.top < card.top - 1 || rect.bottom > card.bottom + 1 ||
+        rect.left < card.left - 1 || rect.right > card.right + 1;
+    });
+    return {
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      clipped,
+      overlap: footer.getBoundingClientRect().top < card.bottom - 1,
+    };
+  });
+  assert.deepEqual(layout, { overflow: false, clipped: false, overlap: false });
+}
+
 test("responsive layout, illustrations and content reflow on both pages", async t => {
-  for (const width of [320, 375, 610, 768, 1100, 1440]) {
-    const page = await open(t, { width, height: width < 610 ? 450 : 900 });
+  const sizes = [
+    [320, 450], [375, 812], [390, 844], [568, 320],
+    [599, 900], [600, 900], [768, 1024], [959, 900],
+    [960, 900], [1024, 600], [1440, 900],
+  ];
+  for (const [width, height] of sizes) {
+    const page = await open(t, { width, height });
     const image = page.locator(".signup-illustration img");
-    const expected = width >= 1100 ? "desktop" : width >= 610 ? "tablet" : "mobile";
+    const expected = width >= 960 ? "desktop" : width >= 600 ? "tablet" : "mobile";
     assert.match(await image.evaluate(el => el.currentSrc), new RegExp(expected + "\\.svg$"));
     assert.ok(await image.evaluate(el => el.complete && el.naturalWidth > 0));
-    async function checkLayout() {
-      const layout = await page.evaluate(() => {
-        const main = document.querySelector("main");
-        const footer = document.querySelector("footer");
-        const button = main.querySelector("button");
-        const card = main.getBoundingClientRect();
-        const action = button.getBoundingClientRect();
-        return {
-          overflow: document.documentElement.scrollWidth > innerWidth,
-          clipped: action.top < card.top || action.bottom > card.bottom || action.right > card.right,
-          overlap: footer.getBoundingClientRect().top < card.bottom,
-        };
-      });
-      assert.deepEqual(layout, { overflow: false, clipped: false, overlap: false });
+
+    await checkLayout(page);
+    if (width < 600) {
+      const card = await page.locator("main").boundingBox();
+      assert.ok(Math.abs(card.x) <= 1 && Math.abs(card.width - width) <= 1,
+        "Mobile signup card should use the full viewport width");
     }
-    await checkLayout();
+
+    await page.getByRole("button", { name: "Subscribe to monthly newsletter" }).click();
+    await checkLayout(page);
     await subscribe(page, "a".repeat(64) + "@" + "b".repeat(40) + ".example.com");
-    await checkLayout();
+    await page.evaluate(() => document.fonts.ready);
+    await checkLayout(page);
+    if (width < 600) {
+      const card = await page.locator("main").boundingBox();
+      assert.ok(Math.abs(card.x) <= 1 && Math.abs(card.width - width) <= 1,
+        "Mobile confirmation card should use the full viewport width");
+      assert.ok(card.height >= height - 1,
+        "Confirmation card should fill the viewport or expand to fit content");
+    }
+    await page.getByRole("button", { name: "Dismiss message" }).click();
+    await page.waitForURL("**/index.html");
+    await page.close();
+  }
+});
+
+test("200% text resizing keeps the sign-up form and confirmation usable", async t => {
+  for (const [width, height] of [[320, 568], [768, 600], [1024, 600]]) {
+    const page = await open(t, { width, height });
+    await page.addStyleTag({ content: "html { font-size: 200%; }" });
+    await page.getByRole("button", { name: "Subscribe to monthly newsletter" }).click();
+    await checkLayout(page);
+    await subscribe(page, "a".repeat(64) + "@" + "b".repeat(40) + ".example.com");
+    await page.addStyleTag({ content: "html { font-size: 200%; }" });
+    await checkLayout(page);
+    await page.getByRole("button", { name: "Dismiss message" }).click();
+    await page.waitForURL("**/index.html");
     await page.close();
   }
 });
