@@ -1,0 +1,186 @@
+.signup-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--color-white);
+}
+
+.signup-illustration,
+.signup-illustration img {
+  display: block;
+  width: 100%;
+}
+
+.signup-illustration img {
+  height: auto;
+}
+
+.signup-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  gap: 1.8rem;
+  min-width: 0;
+  width: 100%;
+  padding: 1.2rem 2rem;
+  overflow-wrap: anywhere;
+}
+
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: -0.7rem;
+  list-style: none;
+}
+
+.benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.benefits img {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 3px;
+}
+
+#signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: -0.7rem;
+}
+
+.email-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.field-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem;
+  width: 90%;
+  color: var(--color-navy);
+  font: var(--font-label);
+}
+
+.field-error,
+.form-error {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.form-error:empty {
+  /* Keep the live region mounted without adding a visible form row. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.email-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 18px 15px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  color: var(--color-navy);
+  background: var(--color-white);
+  font: 400 0.875rem/normal Roboto, sans-serif;
+}
+
+.email-field input::placeholder {
+  color: var(--color-input-border);
+  opacity: 1;
+}
+
+.email-field input[aria-invalid="true"] {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+@media (max-width: 360px) {
+  .signup-content {
+    padding-inline: 1.25rem;
+  }
+
+  .field-heading {
+    width: 100%;
+  }
+}
+
+@media (610px <= width < 1100px) {
+  .signup-card {
+    width: min(100%, 608px);
+    min-height: auto;
+    padding: 40px;
+    border-radius: 1.6rem;
+  }
+
+  .signup-illustration img {
+    height: 400px;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+
+  .signup-content {
+    gap: 2rem;
+    padding: 1rem;
+  }
+
+  .signup-content h1 {
+    font: var(--font-heading);
+  }
+}
+
+@media (min-width: 1100px) {
+  .signup-card {
+    width: min(100%, 904px);
+    min-height: 641px;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding: 2rem 2rem 2rem 1.7rem;
+    border-radius: 1.6rem;
+  }
+
+  .signup-illustration,
+  .signup-content {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .signup-illustration img {
+    height: 577px;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+
+  .signup-content {
+    gap: 2.5rem;
+    padding: 1rem 0;
+  }
+
+  .signup-content h1 {
+    font: var(--font-heading);
+  }
+
+  .email-field input,
+  #signup-form .action-button {
+    width: 90%;
+  }
+}

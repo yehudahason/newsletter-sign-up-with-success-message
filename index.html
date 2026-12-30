@@ -3,74 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./assets/images/favicon-32x32.png"
-    />
-
-    <title>
-      Frontend Mentor | Newsletter sign-up form with success message
-    </title>
-
-    <link rel="stylesheet" href="./css/style.css" />
-    <script src="./js/script.js" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+    <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/signup.css" />
+    <script src="./js/newsletter.js" defer></script>
+    <script src="./js/signup.js" defer></script>
   </head>
   <body>
-    <main class="container">
-      <figure class="img-div">
-        <div class="imgsrc"></div>
-      </figure>
-      <section class="content">
-        <h1>Stay updated!</h1>
+    <main class="signup-card">
+      <picture class="signup-illustration">
+        <source media="(min-width: 1100px)" srcset="./assets/images/illustration-sign-up-desktop.svg" />
+        <source media="(min-width: 610px)" srcset="./assets/images/illustration-sign-up-tablet.svg" />
+        <img src="./assets/images/illustration-sign-up-mobile.svg" alt="" />
+      </picture>
+
+      <div class="signup-content">
+        <h1 id="signup-heading">Stay updated!</h1>
         <p>Join 60,000+ product managers receiving monthly updates on:</p>
 
-        <section class="inner-text">
-          <p>
-            <img src="./assets/images/icon-list.svg" alt="list-icon" />&nbsp;
-            Product discovery and building what matters
-          </p>
-          <p>
-            <img src="./assets/images/icon-list.svg" alt="list-icon" />&nbsp;
-            Measuring to ensure updates are a success
-          </p>
-          <p>
-            <img src="./assets/images/icon-list.svg" alt="list-icon" />&nbsp;
-            And much more!
-          </p>
-        </section>
+        <ul class="benefits" role="list">
+          <li>
+            <img src="./assets/images/icon-list.svg" alt="" />
+            <span>Product discovery and building what matters</span>
+          </li>
+          <li>
+            <img src="./assets/images/icon-list.svg" alt="" />
+            <span>Measuring to ensure updates are a success</span>
+          </li>
+          <li>
+            <img src="./assets/images/icon-list.svg" alt="" />
+            <span>And much more!</span>
+          </li>
+        </ul>
 
-        <!-- FORM -->
-        <form action="" id="form">
-          <div class="input" id="input">
-            <label for="email"
-              ><span>Email address</span>
-              <span class="valid" id="valid">Valid email required</span>
-            </label>
+        <form id="signup-form" method="post" aria-labelledby="signup-heading">
+          <div class="email-field">
+            <div class="field-heading">
+              <label for="email">Email address</label>
+              <span class="field-error" id="email-error" role="alert"></span>
+            </div>
             <input
               type="email"
               id="email"
               name="email"
               placeholder="email@company.com"
+              autocomplete="email"
+              required
             />
           </div>
-          <button type="submit">Subscribe to monthly newsletter</button>
+          <button class="action-button" type="submit">Subscribe to monthly newsletter</button>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <noscript><p>Enable JavaScript to use this newsletter sign-up demo.</p></noscript>
         </form>
-      </section>
-      <p></p>
+      </div>
     </main>
+
     <footer class="attribution">
       <span class="separator" aria-hidden="true"> • </span>
       Coded by
-      <a
-        href="https://www.frontendmentor.io/profile/yehudahason"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        @Yehuda Hason
-      </a>
-      <span class="year" aria-hidden="true"> 2026 </span>
+      <a href="https://www.frontendmentor.io/profile/yehudahason" target="_blank" rel="noopener noreferrer">@Yehuda Hason</a>
+      <span class="year">2026</span>
     </footer>
   </body>
 </html>

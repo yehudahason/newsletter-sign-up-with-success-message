@@ -1,0 +1,49 @@
+.success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.8rem;
+  width: 100%;
+  min-height: 100vh;
+  padding: 5rem 2rem;
+  background: var(--color-white);
+}
+
+.success-card img {
+  margin-top: 3rem;
+  height: 50px;
+  width: 50px;
+}
+
+.success-card p {
+  overflow-wrap: anywhere;
+}
+
+.dismiss-button {
+  margin-top: auto;
+  padding: 13px;
+}
+
+@media (max-width: 360px) {
+  .success-card {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (min-width: 608px) {
+  .success-card {
+    width: min(100%, 504px);
+    min-height: 520px;
+    padding: 4rem;
+    justify-content: center;
+    border-radius: 9px;
+  }
+
+  .success-card h1 {
+    font: var(--font-heading);
+  }
+
+  .success-card img {
+    margin-top: 1rem;
+  }
+}
