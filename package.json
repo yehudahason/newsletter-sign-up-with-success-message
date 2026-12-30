@@ -1,0 +1,14 @@
+{
+  "name": "newsletter-sign-up-with-success-message",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.cjs",
+    "test:browser": "node --test --test-isolation=none tests/browser/*.browser.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.12.1",
+    "jsdom": "29.1.1",
+    "playwright": "1.66.1"
+  }
+}
